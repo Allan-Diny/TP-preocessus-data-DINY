@@ -33,7 +33,7 @@ def clean_consumption(raw : pd.DataFrame) -> pd.DataFrame :
         df[column] = pd.to_numeric(df[column], errors='coerce')
     
     df['priority'] = df['nature'].map(NATURE_PRIORITY).fillna(len(NATURE_PRIORITY))
-    df = df.sort_values(['timestamp','prioriry']).drop_duplicates('timestamp',keep='first')
+    df = df.sort_values(['timestamp','priority']).drop_duplicates('timestamp',keep='first')
 
     df = df.rename(columns = CONSUMPTION_RENAME)
     hourly = (
@@ -44,4 +44,20 @@ def clean_consumption(raw : pd.DataFrame) -> pd.DataFrame :
         .reset_index()
     )
     return hourly
+
+
+def clean_weather(raw : pd.DataFrame) -> pd.DataFrame:
+    """Return one row per UTC hour with temperature, wind and humidity."""
+    df = raw.copy()
+    df['timestamp'] = pd.to_datetime(df['time'], utc = True)
+    df = df.rename(columns= WEATHER_RENAME)
+
+    weather_columns = list(WEATHER_RENAME.values())
+    for column in weather_columns:
+        df[column] = pd.to_numeric(df[column], errors ='coerce')
+    
+    df = df.dropna(subset=['temperature_c'])
+    df = df.drop_duplicates('timestamp', keep='first')
+    return df[['timestamp',*weather_columns]].sort_values('timestamp').reset_index(drop=True)
+
 

@@ -10,9 +10,13 @@ lorsqu'on relance la cellule)
 - Pas de README présent
 - ON peut perdre des données à cause du dropna
 
+
+
 Question 2 : 
 On aurait eu un problème d'importation ( ModuleNotFoundError ) 
 dans les cellules d'importation. Car il manquerait la dépendances
+
+
 
 Question 3 :
 La première raison est que la concaténation ne fonctionne pas avec les objets Path: 
@@ -21,6 +25,8 @@ En effet, la concaténation entre une chaine de caractères comme '/' avec un ob
 La deuxième raison est l'opérateur / , construit un chemin valide peut importe le système d'exploitation.
 Par exemple, sur windows le séprateur purrait être un '\' et ne marcherait pas sur linux, car son séprateur est le /.
 Utiliser l'opérateur / avec les objects, rend la saisie de séparateur automatique et donc portatif d'un systèle à un autre.
+
+
 
 
 Question 4 : 
@@ -54,8 +60,12 @@ Elle garde donc toujours la version la plus vérifiée, quel que soit l'ordre de
 
 On conclut donc, que c'est la méthode du notebook qui est fausse.
 
-Question 5 :
 
+
+
+Question 5 :
 Le fait de commencer par un raw.copy() permet de ne pas écraser le dataframe de base, et ainsi corrige le problème 
 où on ne peut pas recharger deux fois la même cellule. Avec raw.copy(), recharger x fois la celulle ne modifera pas le contenue du dataframe
 à plusieurs reprises.
+
+
