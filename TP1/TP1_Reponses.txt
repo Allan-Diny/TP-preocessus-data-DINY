@@ -21,3 +21,35 @@ En effet, la concaténation entre une chaine de caractères comme '/' avec un ob
 La deuxième raison est l'opérateur / , construit un chemin valide peut importe le système d'exploitation.
 Par exemple, sur windows le séprateur purrait être un '\' et ne marcherait pas sur linux, car son séprateur est le /.
 Utiliser l'opérateur / avec les objects, rend la saisie de séparateur automatique et donc portatif d'un systèle à un autre.
+
+
+Question 4 : 
+On retrouve les doublons ( de la colonne date_heure ) suivants : 
+                     date_heure               nature  consommation
+7154   2025-03-30T01:00:00+00:00  Données définitives          4148
+7155   2025-03-30T01:00:00+00:00  Données définitives          4148
+7156   2025-03-30T01:30:00+00:00  Données définitives          4298
+7157   2025-03-30T01:30:00+00:00  Données définitives          4246
+24625  2026-03-29T01:00:00+00:00  Données consolidées          4645
+24626  2026-03-29T01:00:00+00:00  Données consolidées          4645
+24627  2026-03-29T01:30:00+00:00  Données consolidées          4708
+24628  2026-03-29T01:30:00+00:00  Données consolidées          4673
+
+Une situation où les deux méthodes pourraient différées : 
+Les données de consommations sont d'abord publiées en temps réel, puis corrigées plus tard.
+Pour une même heure, le fichier peut donc contenir d'abord une ligne 'Données temps réel', 
+publiée sur le moment, puis une ligne 'Données consolidées' ou 'DOnnées définitives', ajoutées
+quelques jours ou semaines après une valeur corrigée. Dans ce cas, les deux lignes d'une paire 
+n'ont plus la même nature ni la même valeur.
+On aurait précisemment : 
+- Pour côté notebook : df.drop_duplicates('date_heure'), garde la première ligne qui apparaît dans 
+le fichier.omme la version temps réel a été publiée en premier, elle apparaît souvent avant. 
+Le notebook garderait donc la valeur provisoire et jetterait la valeur corrigée.
+
+
+-  ( la nouvelle méthode ) : la fonction trie d'abord par priority (définitives = 0, consolidées = 1, temps réel = 2),
+puis garde la première ligne.
+Elle garde donc toujours la version la plus vérifiée, quel que soit l'ordre des lignes dans le fichier.
+
+
+On conclut donc, que c'est la méthode du notebook qui est fausse.
