@@ -2,6 +2,22 @@ Réponses aux questions du TP1
 
 Question 1 : 
 Listes des obstacles :
--  Des chemins de fichiers en durs ( ex : TP1/data/frozen/consumption_paca.csv etc...)
-- Des dépendances qui ne serevnt pas dans le code et pas délcarés dans UV
-- 
+- Des chemins de fichiers codé en durs( ex : TP1/data/frozen/consumption_paca.csv etc...)
+- Des dépendances qui ne serevnt pas dans le code et pas importer dans le projet ( seaborn )
+- Ne pas utiliser de copie quand on fait des modifications sur le dataframe originale ( ce qui fait que ça devise deux fois, dans ce cas final['consommation'] = final['consommation'] / 1000,
+lorsqu'on relance la cellule)
+- Des noms pas très explicte ( df, df_2 etc..)
+- Pas de README présent
+- ON peut perdre des données à cause du dropna
+
+Question 2 : 
+On aurait eu un problème d'importation ( ModuleNotFoundError ) 
+dans les cellules d'importation. Car il manquerait la dépendances
+
+Question 3 :
+La première raison est que la concaténation ne fonctionne pas avec les objets Path: 
+En effet, la concaténation entre une chaine de caractères comme '/' avec un object Path, relève une erreur TypeError.
+
+La deuxième raison est l'opérateur / , construit un chemin valide peut importe le système d'exploitation.
+Par exemple, sur windows le séprateur purrait être un '\' et ne marcherait pas sur linux, car son séprateur est le /.
+Utiliser l'opérateur / avec les objects, rend la saisie de séparateur automatique et donc portatif d'un systèle à un autre.
