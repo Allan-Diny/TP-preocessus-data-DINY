@@ -1,0 +1,7 @@
+Réponses aux questions du TP1
+
+Question 1 : 
+Listes des obstacles :
+-  Des chemins de fichiers en durs ( ex : TP1/data/frozen/consumption_paca.csv etc...)
+- Des dépendances qui ne serevnt pas dans le code et pas délcarés dans UV
+- 
