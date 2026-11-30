@@ -53,3 +53,9 @@ Elle garde donc toujours la version la plus vérifiée, quel que soit l'ordre de
 
 
 On conclut donc, que c'est la méthode du notebook qui est fausse.
+
+Question 5 :
+
+Le fait de commencer par un raw.copy() permet de ne pas écraser le dataframe de base, et ainsi corrige le problème 
+où on ne peut pas recharger deux fois la même cellule. Avec raw.copy(), recharger x fois la celulle ne modifera pas le contenue du dataframe
+à plusieurs reprises.
