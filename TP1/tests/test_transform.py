@@ -41,3 +41,11 @@ def test_clean_consumption_converts_text_numbers():
     )
     result = clean_consumption(raw)
     assert result.loc[0, "consumption_mw"] == 3000.0
+
+
+def test_clean_consumption_dst_day_has_24_hours():
+    timestamps = pd.date_range("2025-03-30T00:00", "2025-03-30T23:30", freq="30min", tz="UTC")
+    raw = raw_consumption([(t.isoformat(), "Données définitives", 3000) for t in timestamps])
+    result = clean_consumption(raw)
+    assert len(raw) == 48
+    assert result["timestamp"].nunique() == 24
