@@ -15,3 +15,10 @@ L'archive d'Open-Meteo ne contient pas des relevés bruts, mais des réanalyses 
 environ 5 pour ERA5. Comme on demande les données jusqu'à aujourd'hui, l'API renvoie des lignes pour les dernières heures, mais elles sont encore vides : null dans la réponse, 
 NaN dans pandas. Ces valeurs ne sont pas manquantes pour de bon, elles n'ont simplement pas encore été calculées.
 
+
+Question 3 : 
+Plage trop étroite (par exemple 2613–7685, exactement le min et le max observés) : des valeurs réelles mais exceptionnelles seraient rejetées. Une vague de froid, une canicule ou un nouveau 
+record de consommation suffiraient à arrêter le pipeline alors que les données sont justes : ce sont de fausses alertes. À force, on finit par ignorer ou désactiver la validation.
+
+Plage trop large (par exemple 0–1 000 000) : de vraies erreurs passeraient sans être détectées, comme une valeur à 0 due à une donnée partielle, une erreur d'unité (des kW à la place des MW, 
+soit 1000 fois trop) ou des chiffres de la France entière à la place de ceux de la région. La validation ne protège alors plus de rien.
