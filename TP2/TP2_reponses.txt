@@ -2,7 +2,9 @@ Réponses aux Questions du TP2:
 
 Question 1 : 
 
-Colonne nature : 
+On retrouve trois valeurs dans la colonne nature
+- Données temps réel  (elles sont publiées quasiment en direct, à partir des télémesures du réseau )
+- Données consolidées ( elles sont recalculées à partir des comptages des compteurs. Elles prennent la place des données temps réel environ un mois après)
+- Données déifinitves ( c'est la version finale et validée. Elles remplacent les consolidées vers le milieu de l'année suivante, et sont diffusées dans un jeu de données distinct )
 
-- Données temps réel 
-- 
+La plus fiable pour un rapport sont les données définitives, puisqu'elles ont entièrement vérifiées et ne bougeront plus.
