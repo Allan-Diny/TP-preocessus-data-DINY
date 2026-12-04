@@ -8,3 +8,10 @@ On retrouve trois valeurs dans la colonne nature
 - Données déifinitves ( c'est la version finale et validée. Elles remplacent les consolidées vers le milieu de l'année suivante, et sont diffusées dans un jeu de données distinct )
 
 La plus fiable pour un rapport sont les données définitives, puisqu'elles ont entièrement vérifiées et ne bougeront plus.
+
+
+Question 2 : 
+L'archive d'Open-Meteo ne contient pas des relevés bruts, mais des réanalyses (ERA5) recalculées à partir de toutes les observations. Ce calcul prend quelques jours, 
+environ 5 pour ERA5. Comme on demande les données jusqu'à aujourd'hui, l'API renvoie des lignes pour les dernières heures, mais elles sont encore vides : null dans la réponse, 
+NaN dans pandas. Ces valeurs ne sont pas manquantes pour de bon, elles n'ont simplement pas encore été calculées.
+
