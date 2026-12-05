@@ -33,5 +33,3 @@ def test_validate_hourly_rejects_negative_consumption():
     table.loc[1, "consumption_mw"] = -40.0
     with pytest.raises(pandera.errors.SchemaErrors):
         validate_hourly(table)
-
-        

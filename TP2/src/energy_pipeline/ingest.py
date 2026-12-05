@@ -14,7 +14,7 @@ OPEN_METEO_URL = "https://archive-api.open-meteo.com/v1/archive"
 CONSUMPTION_COLUMNS = [
 "date_heure", "nature", "consommation", "thermique", "nucleaire",
 "eolien", "solaire", "hydraulique", "bioenergies", "ech_physiques",
-] # fmt: skip
+]  # fmt: skip
 
 TIMEOUT_SECONDS = 60
 
@@ -44,7 +44,8 @@ def fetch_consumption(start: date, end: date, region_code: str) -> pd.DataFrame:
                 "delimiter": ";",
                 "timezone": "UTC",
                 "limit": -1,
-            },timeout=TIMEOUT_SECONDS,
+            },
+            timeout=TIMEOUT_SECONDS,
         )
         response.raise_for_status()
         if response.text.strip():

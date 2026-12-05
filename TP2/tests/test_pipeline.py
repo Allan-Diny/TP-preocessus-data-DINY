@@ -37,6 +37,7 @@ def test_pipeline_is_idempotent(tmp_path, no_internet):
     assert len(second) == len(first)
     assert second["timestamp"].is_unique
 
+
 def test_pipeline_works_in_path_with_spaces_and_accents(tmp_path, no_internet):
     folder = tmp_path / "Mes données 2026"
     folder.mkdir()
@@ -52,12 +53,12 @@ def test_main_exits_with_code_1_on_invalid_data(tmp_path, no_internet, monkeypat
     raw = pd.read_csv(consumption_file, sep=";")
     raw.loc[0, "consommation"] = -40
     raw.to_csv(consumption_file, sep=";", index=False)
- 
+
     monkeypatch.setenv("DATA_DIR", str(data_dir))
     monkeypatch.setattr("sys.argv", ["pipeline", "--source", "frozen"])
- 
+
     with pytest.raises(SystemExit) as exit_info:
         pipeline.main()
- 
+
     assert exit_info.value.code == 1
     assert not (data_dir / "processed" / pipeline.OUTPUT_NAME).exists()

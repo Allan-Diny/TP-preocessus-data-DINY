@@ -39,10 +39,9 @@ HOURLY_SCHEMA = pa.DataFrameSchema(
         "humidity_pct": pa.Column(float, pa.Check.in_range(0, 100), coerce=True),
     },
     strict=True,
-    checks=pa.Check(
-        lambda df: df["timestamp"].is_monotonic_increasing, error="timestamps sorted"
-    ),
+    checks=pa.Check(lambda df: df["timestamp"].is_monotonic_increasing, error="timestamps sorted"),
 )
+
 
 def validate_consumption(df: pd.DataFrame) -> pd.DataFrame:
     """Check the raw consumption data. lazy=True reports every problem, not only the first."""
