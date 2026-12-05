@@ -6,7 +6,7 @@ Ce projet nettoie la consommation électrique de la région Provence-Alpes-Côte
  - Allan DINY ( M2 SID )
 
 # Réponses aux questions 
-Les réponses aux questions se trouvent dans le fichier : [TP1_Reponses.txt](TP1_Reponses.txt). 
+Les réponses aux questions se trouvent dans le fichier : [TP2_reponses.txt](TP2_reponses.txt). 
 
 # Données 
 Les deux fichiers sources sont dans **data/frozen/**.
@@ -26,12 +26,44 @@ Avec conda<br>
 `conda activate mlops
 pip install -e . --group dev`
 
+# Pipeline
+
+Le pipeline récupère les données, les vérifie, les transforme, les vérifie à nouveau, puis enregistre la table horaire :
+
+```
+ingest -> validate -> transform -> validate -> save
+```
+
+| Étape | Rôle | Fichier |
+|---|---|---|
+| ingest | Récupère les données brutes depuis les API (ODRÉ, Open-Meteo) ou depuis la copie figée | `ingest.py` |
+| validate | Vérifie la consommation brute avec un schéma pandera | `validate.py` |
+| transform | Nettoie la consommation et la météo, puis les assemble en table horaire | `transform.py` |
+| validate | Vérifie la table horaire finale (timestamps UTC, uniques, triés, valeurs dans les bonnes plages) | `validate.py` |
+| save | Enregistre la table dans `data/processed/energy_hourly.parquet` | `pipeline.py` |
+
+Si une validation échoue, le pipeline s'arrête avec le code 1 et n'enregistre rien.
+
+## Lancer le pipeline
+
+À partir de la copie figée (sans internet) :
+```bash
+uv run python -m energy_pipeline.pipeline --source frozen
+```
+
+À partir des API en ligne (10 derniers jours par défaut) :
+```bash
+uv run python -m energy_pipeline.pipeline --source api --days 10
+```
+
+Avec conda, retirer `uv run` devant les commandes.
+
+Le pipeline peut être relancé sans risque autant de fois que nécessaire : il est idempotent, les heures déjà présentes sont remplacées par les nouvelles valeurs, sans créer de doublons.
+
 # Tests
 `uv run pytest # Test automatique`
 
 # Colonne de la sortie
-## Colonnes de la table de sortie
- 
 | Colonne | Signification | Unité |
 |---|---|---|
 | `timestamp` | Début de l'heure, en temps universel (UTC) | date et heure |
