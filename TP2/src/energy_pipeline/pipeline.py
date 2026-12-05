@@ -27,7 +27,8 @@ def merge_with_existing(new: pd.DataFrame, output_path: Path) -> pd.DataFrame:
         return new
     existing = pd.read_parquet(output_path)
     merged = pd.concat([existing, new], ignore_index=True)
-    return merged
+    merged = merged.drop_duplicates(subset='timestamp',keep='last')
+    return merged.sort_values('timestamp').reset_index(drop=True)
 
 
 def run(source: str, data_dir: Path, days: int = 10) -> Path:
