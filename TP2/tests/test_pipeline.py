@@ -36,3 +36,11 @@ def test_pipeline_is_idempotent(tmp_path, no_internet):
     second = pd.read_parquet(pipeline.run("frozen", data_dir))
     assert len(second) == len(first)
     assert second["timestamp"].is_unique
+
+def test_pipeline_works_in_path_with_spaces_and_accents(tmp_path, no_internet):
+    folder = tmp_path / "Mes données 2026"
+    folder.mkdir()
+    output = pipeline.run("frozen", data_dir_with_frozen_copy(folder))
+    table = pd.read_parquet(output)
+    assert len(table) > 10_000
+    assert table["consumption_mw"].notna().all()
