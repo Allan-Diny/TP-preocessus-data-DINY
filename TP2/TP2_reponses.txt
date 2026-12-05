@@ -22,3 +22,10 @@ record de consommation suffiraient à arrêter le pipeline alors que les donnée
 
 Plage trop large (par exemple 0–1 000 000) : de vraies erreurs passeraient sans être détectées, comme une valeur à 0 due à une donnée partielle, une erreur d'unité (des kW à la place des MW, 
 soit 1000 fois trop) ou des chiffres de la France entière à la place de ceux de la région. La validation ne protège alors plus de rien.
+
+
+Question 4 :
+**Question 4**
+
+Avec `strict=True`, le tableau doit contenir exactement les colonnes décrites dans le schéma. Si l'API ajoute ou renomme une colonne, la validation échoue immédiatement et rien n'est enregistré. 
+On est ainsi prévenu du changement, au lieu de travailler sans le savoir avec une colonne manquante, mal nommée ou inconnue.

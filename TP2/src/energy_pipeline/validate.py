@@ -30,11 +30,19 @@ HOURLY_SCHEMA = pa.DataFrameSchema(
             nullable=False,
         ),
         "consumption_mw": pa.Column(float, pa.Check.in_range(500, 15000)),
-        # Exercise A: the seven other columns go here.
+        "solar_mw": pa.Column(float, pa.Check.ge(0), nullable=True),
+        "wind_mw": pa.Column(float, pa.Check.ge(0), nullable=True),
+        "thermal_mw": pa.Column(float, pa.Check.ge(0), nullable=True),
+        "hydro_mw": pa.Column(float, nullable=True),  # can be negative (pumping)
+        "temperature_c": pa.Column(float, pa.Check.in_range(-25, 50)),
+        "wind_kmh": pa.Column(float, pa.Check.in_range(0, 250)),
+        "humidity_pct": pa.Column(float, pa.Check.in_range(0, 100), coerce=True),
     },
-    strict=False,  # Exercise A: change to True once every column is described.
+    strict=True,
+    checks=pa.Check(
+        lambda df: df["timestamp"].is_monotonic_increasing, error="timestamps sorted"
+    ),
 )
-
 
 def validate_consumption(df: pd.DataFrame) -> pd.DataFrame:
     """Check the raw consumption data. lazy=True reports every problem, not only the first."""
